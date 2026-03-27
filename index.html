@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System | Premium Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div id="app">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">🎓</span> StudentPortal
+            </div>
+            <nav>
+                <button id="addStudentBtn" class="btn btn-primary">
+                    <span class="icon">+</span> Add Student
+                </button>
+                <button id="themeToggle" class="btn btn-ghost">
+                    <span id="themeIcon">🌙</span>
+                </button>
+            </nav>
+        </header>
+
+        <main>
+            <section id="stats" class="grid-stats">
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <p id="totalStudents">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Today's Lessons</h3>
+                    <p id="todayLessons">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Upcoming</h3>
+                    <p id="upcomingLessons">0</p>
+                </div>
+            </section>
+
+            <section id="controls" class="dashboard-controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search by name, class, subject...">
+                </div>
+                <div class="filter-box">
+                    <select id="classFilter">
+                        <option value="">All Classes</option>
+                        <option value="10">Class 10</option>
+                        <option value="11">Class 11</option>
+                        <option value="12">Class 12</option>
+                    </select>
+                </div>
+            </section>
+
+            <section id="studentListContainer">
+                <div class="card table-container">
+                    <table id="studentTable">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Class</th>
+                                <th>Subject</th>
+                                <th>Lesson Day/Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+                            <!-- Data will be populated here -->
+                        </tbody>
+                    </table>
+                    <div id="emptyState" class="empty-state">
+                        <p>No student data found. Start by adding a student!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Modal for Adding Student -->
+        <div id="studentModal" class="modal">
+            <div class="modal-content glass">
+                <div class="modal-header">
+                    <h2>Add New Student</h2>
+                    <span class="close">&times;</span>
+                </div>
+                <form id="studentForm">
+                    <div class="form-group">
+                        <label for="studentName">Student Name</label>
+                        <input type="text" id="studentName" required placeholder="Full Name">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentClass">Class/Grade</label>
+                            <input type="text" id="studentClass" required placeholder="e.g. 10th">
+                        </div>
+                        <div class="form-group">
+                            <label for="studentSubject">Subject</label>
+                            <input type="text" id="studentSubject" required placeholder="e.g. Mathematics">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="lessonDate">Lesson Date</label>
+                            <input type="date" id="lessonDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lessonDay">Lesson Day</label>
+                            <select id="lessonDay" required>
+                                <option value="">Select Day</option>
+                                <option value="Monday">Monday</option>
+                                <option value="Tuesday">Tuesday</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Thursday">Thursday</option>
+                                <option value="Friday">Friday</option>
+                                <option value="Saturday">Saturday</option>
+                                <option value="Sunday">Sunday</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Additional Notes</label>
+                        <textarea id="notes" rows="3" placeholder="Any specific instructions..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Save Student Record</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
